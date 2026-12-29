@@ -6274,15 +6274,87 @@ html[data-version="2"] .v2 {
 .v2-head .v2-time { justify-self: end; font-variant-numeric: tabular-nums; }
 .v2-head .v2-time time { margin-left: 0.4em; }
 
+.v2-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(440px, 34vw, 600px);
+}
+
 .v2-hero {
   position: relative;
-  flex: 1 1 auto;
   min-height: 0;
   margin: 0;
   background: #120a0c;
   overflow: hidden;
 }
 .v2-film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* work index beside the film: a card per company, its projects listed next to it */
+.v2-index {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 2px max(22px, 1.6vw) 8px max(18px, 1.4vw);
+}
+.v2-index-label {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #141414;
+}
+.v2-group {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.v2-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid #141414;
+  color: #141414;
+}
+.v2-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(20, 20, 20, 0.55);
+}
+.v2-card-text strong { font-weight: 500; font-size: 13px; color: #141414; }
+
+.v2-group ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
+.v2-group li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  font-size: 12.5px;
+  color: #141414;
+  transition: padding 0.25s ease, color 0.2s ease;
+}
+.v2-group li a span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-group li a em {
+  font: 600 9.5px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+  font-style: normal;
+  padding: 3px 5px;
+  background: #ff4a26;
+  color: #1a0603;
+}
+.v2-group li a time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
+.v2-group li a:hover { padding-left: 6px; }
+.v2-group li a:hover time { color: #141414; }
 
 .v2-cols {
   display: grid;
@@ -6309,6 +6381,8 @@ html[data-version="2"] .v2 {
 @media (max-width: 760px) {
   html[data-version="2"], html[data-version="2"] body { overflow: auto; }
   html[data-version="2"] .v2 { position: static; min-height: 100dvh; }
-  .v2-hero { flex: none; height: 56vh; }
+  .v2-main { display: block; }
+  .v2-hero { height: 56vh; }
+  .v2-index { overflow: visible; padding-top: 18px; }
   .v2-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 72px; }
 }

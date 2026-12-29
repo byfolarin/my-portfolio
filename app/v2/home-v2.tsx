@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useVersion } from "../version";
 import Film from "./film";
+import WorkIndex from "./work-index";
 
-// V2 home: one screen, no scrolling. A thin header, the moving picture full
-// width, then four columns — the name large, three short paragraphs.
+// V2 home: one screen, no scrolling. A thin header, the moving picture with
+// the work index beside it, then four columns — a title, three paragraphs.
 
 function useLagosTime() {
   const [time, setTime] = useState("");
@@ -43,9 +44,12 @@ export default function HomeV2() {
         </span>
       </header>
 
-      <figure className="v2-hero">
-        <Film playing={version === 2} />
-      </figure>
+      <div className="v2-main">
+        <figure className="v2-hero">
+          <Film playing={version === 2} />
+        </figure>
+        <WorkIndex />
+      </div>
 
       <section className="v2-cols">
         <h1>
