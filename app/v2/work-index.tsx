@@ -7,19 +7,15 @@ import { projects } from "../projects/projects";
 type Row = { label: string; slug: string; year?: string; tag?: string };
 
 const ROWS: Row[] = [
-  { label: "Kredete Mobile", slug: "kredete-mobile" },
-  { label: "Kredete for Apple Watch", slug: "kredete-watch" },
+  { label: "Kredete credit & remittance app", slug: "kredete-mobile" },
+  { label: "Kredete watchOS app", slug: "kredete-watch" },
   { label: "Type Studio", slug: "type-studio" },
-  { label: "Gravv dashboard", slug: "gravv" },
-  { label: "Gravv brand identity", slug: "gravv" },
-  { label: "Gravv developer docs", slug: "gravv" },
-  { label: "Hinstantt web platform", slug: "hinstantt" },
-  { label: "HDS design system", slug: "hinstantt" },
-  { label: "Hinstantt mobile app", slug: "hinstantt", year: "2026", tag: "WIP" },
+  { label: "Gravv payments dashboard", slug: "gravv" },
+  { label: "Gravv identity system", slug: "gravv" },
+  { label: "Gravv API & SDK documentation", slug: "gravv" },
+  { label: "Hinstantt spend management platform", slug: "hinstantt" },
+  { label: "Hinstantt corporate card & expense app", slug: "hinstantt", year: "2026", tag: "WIP" },
   { label: "Blockstale Bitcoin ATM", slug: "blockstale" },
-  { label: "Selah church app", slug: "selah" },
-  { label: "Selah admin dashboard", slug: "selah" },
-  { label: "Selah website", slug: "selah" },
 ];
 
 // The year a project last ran, from its period ("2018 — 2021", "2024 — Present").
