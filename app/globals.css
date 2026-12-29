@@ -6298,7 +6298,7 @@ html[data-version="2"] .v2 {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 2px max(22px, 1.6vw) 8px max(18px, 1.4vw);
+  padding: 0 max(22px, 1.6vw) 0 max(18px, 1.4vw);
 }
 .v2-index-label span { color: rgba(20, 20, 20, 0.45); font-weight: 500; }
 .v2-index-label {
@@ -6309,12 +6309,18 @@ html[data-version="2"] .v2 {
   letter-spacing: 0.02em;
   color: #141414;
 }
-.v2-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
+/* the lists share the height of the film, every row the same height */
+.v2-list {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 0;
+  min-height: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
+.v2-list li { flex: 1 1 0; min-height: 22px; display: flex; }
 .v2-list li > * {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 24px;
   border-bottom: 1px solid rgba(20, 20, 20, 0.14);
   font-size: 12px;
   color: #141414;
@@ -6365,4 +6371,4 @@ html[data-version="2"] .v2 {
 }
 
 .v2-list li div span { color: rgba(20, 20, 20, 0.7); }
-.v2-list + .v2-index-label { margin-top: 10px; }
+.v2-list + .v2-index-label { margin-top: 14px; }

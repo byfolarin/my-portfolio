@@ -43,7 +43,7 @@ function yearOf(slug?: string) {
 
 function List({ rows }: { rows: Row[] }) {
   return (
-    <ul className="v2-list">
+    <ul className="v2-list" style={{ flexGrow: rows.length }}>
       {rows.map((row) => {
         const inner = (
           <>
