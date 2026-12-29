@@ -40,12 +40,22 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    name: "Selah & others",
-    line: "A church app, and a Bitcoin ATM.",
+    name: "Selah",
+    line: "A calm church app for scripture and community.",
     slug: "selah",
     rows: [
-      { label: "Selah", slug: "selah" },
-      { label: "Blockstale ATM", slug: "blockstale" },
+      { label: "Church app", slug: "selah" },
+      { label: "Admin dashboard", slug: "selah" },
+      { label: "Website", slug: "selah" },
+    ],
+  },
+  {
+    name: "Blockstale",
+    line: "West Africa's first Bitcoin ATM.",
+    slug: "blockstale",
+    rows: [
+      { label: "Bitcoin ATM kiosk", slug: "blockstale" },
+      { label: "Language selection", slug: "blockstale" },
     ],
   },
 ];

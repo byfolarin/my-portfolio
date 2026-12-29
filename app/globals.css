@@ -6297,7 +6297,7 @@ html[data-version="2"] .v2 {
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   padding: 2px max(22px, 1.6vw) 8px max(18px, 1.4vw);
 }
 .v2-index-label {
@@ -6318,7 +6318,7 @@ html[data-version="2"] .v2 {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid #141414;
   color: #141414;
 }
@@ -6337,7 +6337,7 @@ html[data-version="2"] .v2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
+  height: 30px;
   border-bottom: 1px solid rgba(20, 20, 20, 0.14);
   font-size: 12.5px;
   color: #141414;
