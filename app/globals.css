@@ -6573,3 +6573,12 @@ html[data-case="2"] .cs2 {
 @media (max-width: 560px) {
   .cs2-pager { grid-template-columns: 1fr; }
 }
+
+/* the work list shares the film's box: its top and bottom lines run from the
+   film's edge to the page edge, level with the film's top and bottom */
+.v2-index {
+  border-top: 1px solid rgba(20, 20, 20, 0.14);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  padding-top: 12px;
+}
+.v2-list li:last-child > * { border-bottom: 0; }

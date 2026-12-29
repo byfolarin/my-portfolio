@@ -34,6 +34,8 @@ export default function HomeV2() {
         <span>01</span>
         <p>
           Folarin Folarin
+          <br />
+          Multidisciplinary designer
         </p>
         <span className="v2-time">
           Doha <time>{time || "00:00"}</time>
