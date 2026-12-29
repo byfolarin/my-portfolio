@@ -53,9 +53,7 @@ export default function HomeV2() {
 
       <section className="v2-cols">
         <h1>
-          Designing for
-          <br />
-          global money movement
+          Director of Design and Design Engineer, building with design and code
         </h1>
         <p>
           I lead design at Kredete, across Kredete Mobile, Gravv, Hinstantt and

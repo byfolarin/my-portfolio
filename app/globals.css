@@ -6355,6 +6355,7 @@ html[data-version="2"] .v2 {
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: #141414;
 }
 .v2-cols p {
