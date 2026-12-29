@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useVersion } from "../version";
+import Film from "./film";
+
+// V2 home: one screen, no scrolling. A thin header, the moving picture full
+// width, then four columns — the name large, three short paragraphs.
+
+function useLagosTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Africa/Lagos",
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
+export default function HomeV2() {
+  const version = useVersion();
+  const time = useLagosTime();
+
+  return (
+    <div className="v2" aria-hidden={version !== 2}>
+      <header className="v2-head">
+        <span>01</span>
+        <p>
+          Folarin Folarin
+          <br />
+          Design Director
+          <br />
+          Kredete
+        </p>
+        <span className="v2-time">
+          Lagos <time>{time || "00:00"}</time>
+        </span>
+      </header>
+
+      <figure className="v2-hero">
+        <Film playing={version === 2} />
+      </figure>
+
+      <section className="v2-cols">
+        <h1>
+          Design for
+          <br />
+          moving money
+        </h1>
+        <p>
+          I lead design at Kredete, across Kredete Mobile, Gravv, Hinstantt and
+          Prael. Apps and platforms that move money across borders, issue
+          cards, pay teams and settle in stablecoins.
+        </p>
+        <p>
+          I care about type that sits right, numbers you can read at a glance,
+          and screens that feel considered rather than assembled. Most of the
+          work is deciding what to leave out.
+        </p>
+        <p>
+          I start from real products and real data, then think around them,
+          from the first sketch to the system underneath to the shipped detail.
+          Based in Lagos. Reach me at hello@folarin.design.
+        </p>
+      </section>
+    </div>
+  );
+}
