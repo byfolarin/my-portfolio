@@ -2,12 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { setVersion, useVersion, versionKey, type Version } from "./version";
+import { setVersion, useVersion, versionKey, VERSIONS as IDS } from "./version";
 
-const VERSIONS: { id: Version; label: string }[] = [
-  { id: 1, label: "V1" },
-  { id: 2, label: "V2" },
-];
+const VERSIONS = IDS.map((id) => ({ id, label: `V${id}` }));
 
 export default function VersionSwitch() {
   const pathname = usePathname();

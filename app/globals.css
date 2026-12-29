@@ -6237,17 +6237,17 @@ body:has(.cs) .sp-track {
 
 .v2 { display: none; }
 
-html[data-version="2"] .home-v1,
-html[data-version="2"] .site-nav,
-html[data-version="2"] .intro,
-html[data-version="2"] .sp-track,
-html[data-version="2"] .ask-trigger,
-html[data-version="2"] .theme-toggle { display: none !important; }
+html[data-version]:not([data-version="1"]) .home-v1,
+html[data-version]:not([data-version="1"]) .site-nav,
+html[data-version]:not([data-version="1"]) .intro,
+html[data-version]:not([data-version="1"]) .sp-track,
+html[data-version]:not([data-version="1"]) .ask-trigger,
+html[data-version]:not([data-version="1"]) .theme-toggle { display: none !important; }
 
-html[data-version="2"],
-html[data-version="2"] body { overflow: hidden; background: #e4e2de; }
+html[data-version]:not([data-version="1"]),
+html[data-version]:not([data-version="1"]) body { overflow: hidden; background: #e4e2de; }
 
-html[data-version="2"] .v2 {
+html[data-version]:not([data-version="1"]) .v2 {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -6367,8 +6367,8 @@ html[data-version="2"] .v2 {
 }
 
 @media (max-width: 760px) {
-  html[data-version="2"], html[data-version="2"] body { overflow: auto; }
-  html[data-version="2"] .v2 { position: static; min-height: 100dvh; }
+  html[data-version]:not([data-version="1"]), html[data-version]:not([data-version="1"]) body { overflow: auto; }
+  html[data-version]:not([data-version="1"]) .v2 { position: static; min-height: 100dvh; }
   .v2-main { display: block; }
   .v2-hero { height: 56vh; }
   .v2-index { overflow: visible; padding-top: 18px; }
@@ -6388,16 +6388,16 @@ html[data-version="2"] .v2 {
 /* ── V2 project page (one narrow column, after the Framer case study) ── */
 
 .cs2 { display: none; }
-html[data-case="2"] .cs { display: none !important; }
-html[data-case="2"] .site-nav,
-html[data-case="2"] .intro,
-html[data-case="2"] .sp-track,
-html[data-case="2"] .ask-trigger,
-html[data-case="2"] .theme-toggle { display: none !important; }
-html[data-case="2"],
-html[data-case="2"] body { background: #e4e2de; }
+html[data-case]:not([data-case="1"]) .cs { display: none !important; }
+html[data-case]:not([data-case="1"]) .site-nav,
+html[data-case]:not([data-case="1"]) .intro,
+html[data-case]:not([data-case="1"]) .sp-track,
+html[data-case]:not([data-case="1"]) .ask-trigger,
+html[data-case]:not([data-case="1"]) .theme-toggle { display: none !important; }
+html[data-case]:not([data-case="1"]),
+html[data-case]:not([data-case="1"]) body { background: #e4e2de; }
 
-html[data-case="2"] .cs2 {
+html[data-case]:not([data-case="1"]) .cs2 {
   --ink: #141414;
   --grey: rgba(20, 20, 20, 0.52);
   --rule: rgba(20, 20, 20, 0.14);
@@ -6582,3 +6582,62 @@ html[data-case="2"] .cs2 {
   padding-top: 12px;
 }
 .v2-list li:last-child > * { border-bottom: 0; }
+
+/* ── V3–V5: three ways to make the film and the work list one thing ── */
+
+/* V3: the film runs under the whole block, darkened under the list, which
+   turns light */
+html[data-version="3"] .v2 .v2-hero { grid-column: 1 / -1; grid-row: 1; }
+html[data-version="3"] .v2 .v2-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 48%, rgba(10, 6, 7, 0.78) 64%, rgba(10, 6, 7, 0.9) 100%);
+  pointer-events: none;
+}
+html[data-version="3"] .v2 .v2-index {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  border: 0;
+  padding-top: 18px;
+  padding-bottom: 14px;
+}
+html[data-version="3"] .v2 .v2-index-label,
+html[data-version="3"] .v2 .v2-list li > * { color: #f1ece4; }
+html[data-version="3"] .v2 .v2-index-label span,
+html[data-version="3"] .v2 .v2-list li > * time { color: rgba(241, 236, 228, 0.5); }
+html[data-version="3"] .v2 .v2-list { border-top-color: rgba(241, 236, 228, 0.16); }
+html[data-version="3"] .v2 .v2-list li > * { border-bottom-color: rgba(241, 236, 228, 0.16); }
+html[data-version="3"] .v2 .v2-list li > * em[data-tag="Private"] { background: #f1ece4; color: #141414; }
+html[data-version="3"] .v2 .v2-kinds button { color: rgba(241, 236, 228, 0.45); }
+html[data-version="3"] .v2 .v2-kinds button:hover,
+html[data-version="3"] .v2 .v2-kinds button[aria-checked="true"] { color: #f1ece4; }
+
+/* V4: film and list float together as one card on the paper */
+html[data-version="4"] .v2 .v2-main {
+  margin: 0 max(22px, 1.6vw);
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ebe9e5;
+}
+html[data-version="4"] .v2 .v2-index { border: 0; padding-top: 16px; padding-bottom: 6px; }
+
+/* V5: the film runs under the whole block, the list on a frosted panel */
+html[data-version="5"] .v2 .v2-hero { grid-column: 1 / -1; grid-row: 1; }
+html[data-version="5"] .v2 .v2-index {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  margin: 14px 14px 14px 0;
+  padding-top: 14px;
+  padding-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(240, 238, 234, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+}

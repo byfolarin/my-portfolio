@@ -29,7 +29,7 @@ export default function HomeV2() {
   const time = useDohaTime();
 
   return (
-    <div className="v2" aria-hidden={version !== 2}>
+    <div className="v2" data-variant={version} aria-hidden={version === 1}>
       <header className="v2-head">
         <span>01</span>
         <p>
@@ -44,7 +44,7 @@ export default function HomeV2() {
 
       <div className="v2-main">
         <figure className="v2-hero">
-          <Film playing={version === 2} />
+          <Film playing={version !== 1} />
         </figure>
         <WorkIndex />
       </div>
