@@ -2,16 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-// V6: pointing at a project grades the picture in that project's colour
-// (a duotone, dark to the colour to near white); \`null\` grades it black and
-// white; \`undefined\` leaves the film as it is.
-export type Grade = string | null | undefined;
-
-function rgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.replace("#", ""), 16);
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-}
-
 // The moving picture in V2's hero: a long-exposure crowd in colour — lamps
 // smeared red and orange at three depths, teal figures passing the lens, grain.
 // Drawn in WebGL so it costs no download; swap for a real <video> later.
@@ -22,8 +12,6 @@ const FRAG = `
 precision highp float;
 uniform vec2 r;
 uniform float t;
-uniform vec3 k;
-uniform float m;
 
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -76,12 +64,6 @@ void main(){
   col=mix(col,near*1.05,smoothstep(.08,.5,cover));
   col*=.7+.6*fbm(p*vec2(8.,20.)+vec2(t*.25,0.));
 
-  // the project's grade: dark stays dark, light takes the project's colour
-  float L=dot(col,vec3(.3,.59,.11));
-  vec3 duo=mix(vec3(.03,.025,.028),k,smoothstep(.03,.55,L));
-  duo=mix(duo,vec3(1.),smoothstep(.6,1.1,L)*.45);
-  col=mix(col,duo,m);
-
   // grain, lifted blacks, soft vignette
   float g=h(gl_FragCoord.xy+fract(t*7.)*100.)-.5;
   col+=g*.1;
@@ -90,20 +72,8 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`;
 
-export default function Film({ playing, grade }: { playing: boolean; grade?: Grade }) {
+export default function Film({ playing }: { playing: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  // where the grade is heading; the draw loop eases toward it
-  const target = useRef({ k: [0.72, 0.7, 0.67] as number[], m: 0 });
-  const kick = useRef<() => void>(() => {});
-
-  useEffect(() => {
-    if (grade === undefined) target.current.m = 0;
-    else {
-      target.current.m = 1;
-      target.current.k = grade ? rgb(grade) : [0.72, 0.7, 0.67];
-    }
-    kick.current();
-  }, [grade]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -131,9 +101,6 @@ export default function Film({ playing, grade }: { playing: boolean; grade?: Gra
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(prog, "r");
     const uT = gl.getUniformLocation(prog, "t");
-    const uK = gl.getUniformLocation(prog, "k");
-    const uM = gl.getUniformLocation(prog, "m");
-    const now = { k: [...target.current.k], m: target.current.m };
 
     // Drawn a little under screen resolution: it's a soft, grainy picture.
     const resize = () => {
@@ -149,24 +116,11 @@ export default function Film({ playing, grade }: { playing: boolean; grade?: Gra
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const start = performance.now() - 6000;
-    const looping = () => playing && !still && !document.hidden;
-    const draw = (time: number) => {
-      // ease the grade (straight to it when the picture isn't moving)
-      const ease = looping() ? 0.07 : 1;
-      const goal = target.current;
-      now.m += (goal.m - now.m) * ease;
-      for (let i = 0; i < 3; i++) now.k[i] += (goal.k[i] - now.k[i]) * (goal.m ? Math.min(1, ease * 1.6) : 0);
+    const draw = (now: number) => {
       gl.uniform2f(uR, canvas.width, canvas.height);
-      gl.uniform1f(uT, (time - start) / 1000);
-      gl.uniform3f(uK, now.k[0], now.k[1], now.k[2]);
-      gl.uniform1f(uM, now.m);
+      gl.uniform1f(uT, (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (looping()) raf = requestAnimationFrame(draw);
-    };
-    kick.current = () => {
-      if (looping()) return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(draw);
+      if (playing && !still && !document.hidden) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     const onVisible = () => {
@@ -176,7 +130,6 @@ export default function Film({ playing, grade }: { playing: boolean; grade?: Gra
     document.addEventListener("visibilitychange", onVisible);
 
     return () => {
-      kick.current = () => {};
       cancelAnimationFrame(raf);
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisible);

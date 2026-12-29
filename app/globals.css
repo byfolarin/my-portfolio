@@ -6212,42 +6212,16 @@ body:has(.cs) .sp-track {
 
 /* ── Version switch + V2 home (one screen, after the Pinterest spread) ── */
 
-.version-switch {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 200;
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(17, 17, 17, 0.92);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  font: 500 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
-  letter-spacing: 0.04em;
-}
-.version-switch button {
-  padding: 7px 11px;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.55);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.version-switch button:hover { color: #fff; }
-.version-switch button[aria-checked="true"] { background: #f4f3f0; color: #111; }
+html:has(.v2) .site-nav,
+html:has(.v2) .intro,
+html:has(.v2) .sp-track,
+html:has(.v2) .ask-trigger,
+html:has(.v2) .theme-toggle { display: none !important; }
 
-.v2 { display: none; }
+html:has(.v2),
+html:has(.v2) body { overflow: hidden; background: #e4e2de; }
 
-html[data-version]:not([data-version="1"]) .home-v1,
-html[data-version]:not([data-version="1"]) .site-nav,
-html[data-version]:not([data-version="1"]) .intro,
-html[data-version]:not([data-version="1"]) .sp-track,
-html[data-version]:not([data-version="1"]) .ask-trigger,
-html[data-version]:not([data-version="1"]) .theme-toggle { display: none !important; }
-
-html[data-version]:not([data-version="1"]),
-html[data-version]:not([data-version="1"]) body { overflow: hidden; background: #e4e2de; }
-
-html[data-version]:not([data-version="1"]) .v2 {
+html:has(.v2) .v2 {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -6366,16 +6340,6 @@ html[data-version]:not([data-version="1"]) .v2 {
   color: #1c1c1c;
 }
 
-@media (max-width: 760px) {
-  html[data-version]:not([data-version="1"]), html[data-version]:not([data-version="1"]) body { overflow: auto; }
-  html[data-version]:not([data-version="1"]) .v2 { position: static; min-height: 100dvh; }
-  .v2-main { display: block; }
-  .v2-hero { height: 56vh; }
-  .v2-index { overflow: visible; padding-top: 18px; }
-  .v2-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 72px; }
-  .v2-cols > *, .v2-cols > :last-child { padding: 0 20px; }
-  .v2-cols h1 { font-size: 30px; }
-}
 
 .v2-list + .v2-index-label { margin-top: 14px; }
 
@@ -6385,19 +6349,25 @@ html[data-version]:not([data-version="1"]) .v2 {
 .v2-kinds button:hover { color: #141414; }
 .v2-kinds button[aria-checked="true"] { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
 
+/* V2 owns the whole screen: no page column, no old mobile menu */
+.page:has(.v2),
+.page:has(.cs2) { max-width: none; margin: 0; padding: 0; }
+html:has(.v2) .mnav-btn,
+html:has(.v2) .mnav-overlay,
+html:has(.cs2) .mnav-btn,
+html:has(.cs2) .mnav-overlay { display: none !important; }
+
 /* ── V2 project page (one narrow column, after the Framer case study) ── */
 
-.cs2 { display: none; }
-html[data-case]:not([data-case="1"]) .cs { display: none !important; }
-html[data-case]:not([data-case="1"]) .site-nav,
-html[data-case]:not([data-case="1"]) .intro,
-html[data-case]:not([data-case="1"]) .sp-track,
-html[data-case]:not([data-case="1"]) .ask-trigger,
-html[data-case]:not([data-case="1"]) .theme-toggle { display: none !important; }
-html[data-case]:not([data-case="1"]),
-html[data-case]:not([data-case="1"]) body { background: #e4e2de; }
+html:has(.cs2) .site-nav,
+html:has(.cs2) .intro,
+html:has(.cs2) .sp-track,
+html:has(.cs2) .ask-trigger,
+html:has(.cs2) .theme-toggle { display: none !important; }
+html:has(.cs2),
+html:has(.cs2) body { background: #e4e2de; }
 
-html[data-case]:not([data-case="1"]) .cs2 {
+html:has(.cs2) .cs2 {
   --ink: #141414;
   --grey: rgba(20, 20, 20, 0.52);
   --rule: rgba(20, 20, 20, 0.14);
@@ -6583,85 +6553,39 @@ html[data-case]:not([data-case="1"]) .cs2 {
 }
 .v2-list li:last-child > * { border-bottom: 0; }
 
-/* ── V3–V5: three ways to make the film and the work list one thing ── */
+/* ── V2 on smaller screens (last, so it wins over the rules above) ── */
 
-/* V3: the film runs under the whole block, darkened under the list, which
-   turns light */
-html[data-version="3"] .v2 .v2-hero { grid-column: 1 / -1; grid-row: 1; }
-html[data-version="3"] .v2 .v2-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 48%, rgba(10, 6, 7, 0.78) 64%, rgba(10, 6, 7, 0.9) 100%);
-  pointer-events: none;
-}
-html[data-version="3"] .v2 .v2-index {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  z-index: 1;
-  border: 0;
-  padding-top: 18px;
-  padding-bottom: 14px;
-}
-html[data-version="3"] .v2 .v2-index-label,
-html[data-version="3"] .v2 .v2-list li > * { color: #f1ece4; }
-html[data-version="3"] .v2 .v2-index-label span,
-html[data-version="3"] .v2 .v2-list li > * time { color: rgba(241, 236, 228, 0.5); }
-html[data-version="3"] .v2 .v2-list { border-top-color: rgba(241, 236, 228, 0.16); }
-html[data-version="3"] .v2 .v2-list li > * { border-bottom-color: rgba(241, 236, 228, 0.16); }
-html[data-version="3"] .v2 .v2-list li > * em[data-tag="Private"] { background: #f1ece4; color: #141414; }
-html[data-version="3"] .v2 .v2-kinds button { color: rgba(241, 236, 228, 0.45); }
-html[data-version="3"] .v2 .v2-kinds button:hover,
-html[data-version="3"] .v2 .v2-kinds button[aria-checked="true"] { color: #f1ece4; }
-
-/* V4: film and list float together as one card on the paper */
-html[data-version="4"] .v2 .v2-main {
-  margin: 0 max(22px, 1.6vw);
-  border: 1px solid rgba(20, 20, 20, 0.14);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #ebe9e5;
-}
-html[data-version="4"] .v2 .v2-index { border: 0; padding-top: 16px; padding-bottom: 6px; }
-
-/* V5: the film runs under the whole block, the list on a frosted panel */
-html[data-version="5"] .v2 .v2-hero { grid-column: 1 / -1; grid-row: 1; }
-html[data-version="5"] .v2 .v2-index {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  z-index: 1;
-  margin: 14px 14px 14px 0;
-  padding-top: 14px;
-  padding-bottom: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 12px;
-  background: rgba(240, 238, 234, 0.62);
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  backdrop-filter: blur(22px) saturate(1.2);
+/* tablets: the page scrolls, the headline gets its own row */
+@media (max-width: 1200px) {
+  html:has(.v2), html:has(.v2) body { overflow: auto; }
+  html:has(.v2) .v2 { position: static; min-height: 100dvh; }
+  .v2-main { flex: none; height: 74dvh; }
+  .v2-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; padding-top: 28px; }
+  .v2-cols h1 { grid-column: 1 / -1; }
+  .v2-cols > :last-child { padding-left: max(22px, 1.6vw); }
+  .v2-cols p { max-width: none; }
 }
 
-/* V6: the film answers the list. The caption sits on a solid chip so it reads
-   whatever the picture is doing. */
-.v2-caption {
-  position: absolute;
-  left: max(18px, 1.4vw);
-  bottom: max(16px, 1.3vw);
-  display: flex;
-  gap: 14px;
-  padding: 8px 12px;
-  border-radius: 4px;
-  background: rgba(12, 9, 10, 0.88);
-  color: #f1ece4;
-  font: 500 11px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
+/* phones: one column, film first, then the list, then the text */
+@media (max-width: 760px) {
+  .v2-head { grid-template-columns: 1fr auto; padding: 14px 16px; }
+  .v2-head > span:first-child { display: none; }
+  .v2-head p { text-align: left; }
+  .v2-main { display: block; height: auto; }
+  .v2-hero { height: auto; aspect-ratio: 4 / 3; }
+  .v2-index { overflow: visible; border-top: 0; padding: 20px 16px 0; }
+  .v2-index-head { flex-wrap: wrap; row-gap: 10px; }
+  .v2-kinds { gap: 16px; font-size: 12px; }
+  .v2-list { flex: none; }
+  .v2-list li { flex: none; min-height: 0; max-height: none; }
+  .v2-list li > * { min-height: 46px; padding-block: 10px; font-size: 14px; }
+  .v2-list li > * span { white-space: normal; }
+  .v2-cols { grid-template-columns: 1fr; gap: 16px; padding: 36px 0 56px; }
+  .v2-cols > *, .v2-cols > :last-child { padding: 0 16px; }
+  .v2-cols h1 { font-size: 30px; margin-bottom: 4px; }
+  .v2-cols p { font-size: 15px; line-height: 1.5; }
+  .cs2-top, .cs2-foot { padding-left: 16px; padding-right: 16px; }
+  .cs2-col { padding-left: 16px; padding-right: 16px; }
+  .cs2-col h1 { font-size: 21px; }
+  .cs2-hero { padding: 5%; }
 }
-.v2-caption span + span { color: rgba(241, 236, 228, 0.6); }
-.v2-caption[data-on] { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .v2-caption { transition: none; } }

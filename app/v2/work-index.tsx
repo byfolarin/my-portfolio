@@ -50,30 +50,9 @@ function yearOf(slug?: string) {
   return period.match(/\d{4}/g)?.pop() ?? "";
 }
 
-// What the film shows while a row is pointed at (V6): the project's own
-// colour, or none (black and white) for work that isn't built or can't be shown.
-export type Point = { label: string; note: string; tint: string | null };
-
-function pointOf(row: Row): Point {
-  const project = row.slug ? projects.find((p) => p.slug === row.slug) : undefined;
-  const year = row.year ?? yearOf(row.slug);
-  if (!project) {
-    const note = row.tag === "Private" ? `Private · ${year}` : `Not built yet · ${year}`;
-    return { label: row.label, note, tint: null };
-  }
-  return { label: row.label, note: row.tag ? `${row.tag} · ${year}` : year, tint: project.tint };
-}
-
-function List({ rows, onPoint }: { rows: Row[]; onPoint?: (p: Point | null) => void }) {
+function List({ rows }: { rows: Row[] }) {
   return (
-    <ul
-      className="v2-list"
-      style={{ flexGrow: rows.length }}
-      onMouseLeave={() => onPoint?.(null)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onPoint?.(null);
-      }}
-    >
+    <ul className="v2-list" style={{ flexGrow: rows.length }}>
       {rows.map((row) => {
         const inner = (
           <>
@@ -83,11 +62,7 @@ function List({ rows, onPoint }: { rows: Row[]; onPoint?: (p: Point | null) => v
           </>
         );
         return (
-          <li
-            key={row.label}
-            onMouseEnter={() => onPoint?.(pointOf(row))}
-            onFocus={() => onPoint?.(pointOf(row))}
-          >
+          <li key={row.label}>
             {opens(row) ? <Link href={`/work/${row.slug}`}>{inner}</Link> : <div>{inner}</div>}
           </li>
         );
@@ -98,7 +73,7 @@ function List({ rows, onPoint }: { rows: Row[]; onPoint?: (p: Point | null) => v
 
 const KINDS: (Kind | "All")[] = ["All", "Product", "Dev", "Brand"];
 
-export default function WorkIndex({ onPoint }: { onPoint?: (p: Point | null) => void }) {
+export default function WorkIndex() {
   const [kind, setKind] = useState<Kind | "All">("All");
   const rows = kind === "All" ? ROWS : ROWS.filter((r) => r.kind === kind);
 
@@ -120,7 +95,7 @@ export default function WorkIndex({ onPoint }: { onPoint?: (p: Point | null) => 
           ))}
         </div>
       </div>
-      <List rows={rows} onPoint={onPoint} />
+      <List rows={rows} />
     </nav>
   );
 }

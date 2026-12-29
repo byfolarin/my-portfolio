@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useVersion } from "../version";
 import Film from "./film";
-import WorkIndex, { type Point } from "./work-index";
+import WorkIndex from "./work-index";
 
 // V2 home: one screen, no scrolling. A thin header, the moving picture with
 // the work index beside it, then four columns — a title, three paragraphs.
@@ -25,19 +24,10 @@ function useDohaTime() {
 }
 
 export default function HomeV2() {
-  const version = useVersion();
   const time = useDohaTime();
-  // V6: the row being pointed at grades the film and is named in its corner
-  const [point, setPoint] = useState<Point | null>(null);
-  const [shown, setShown] = useState<Point | null>(null);
-  const live = version === 6;
-  const pointAt = (p: Point | null) => {
-    setPoint(p);
-    if (p) setShown(p);
-  };
 
   return (
-    <div className="v2" data-variant={version} aria-hidden={version === 1}>
+    <div className="v2">
       <header className="v2-head">
         <span>01</span>
         <p>
@@ -52,15 +42,9 @@ export default function HomeV2() {
 
       <div className="v2-main">
         <figure className="v2-hero">
-          <Film playing={version !== 1} grade={live && point ? point.tint : undefined} />
-          {live && (
-            <figcaption className="v2-caption" data-on={point ? true : undefined} aria-hidden>
-              <span>{shown?.label}</span>
-              <span>{shown?.note}</span>
-            </figcaption>
-          )}
+          <Film playing />
         </figure>
-        <WorkIndex onPoint={live ? pointAt : undefined} />
+        <WorkIndex />
       </div>
 
       <section className="v2-cols">

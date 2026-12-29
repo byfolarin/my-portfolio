@@ -4,8 +4,6 @@ import ScrollPlayer from "./scroll-player";
 import AskWidgetRouter from "./ask-widget-router";
 import ThemeToggle from "./theme-toggle";
 import Intro from "./intro";
-import VersionSwitch from "./version-switch";
-import { VERSION_SCRIPT } from "./version";
 import { projects } from "./projects/projects";
 import "./globals.css";
 
@@ -28,7 +26,6 @@ export default function RootLayout({
               '(function(){try{var p=new URLSearchParams(location.search).get("theme");var t=p||localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}})()',
           }}
         />
-        <script dangerouslySetInnerHTML={{ __html: VERSION_SCRIPT }} />
         <noscript>
           <style>{".intro{display:none}"}</style>
         </noscript>
@@ -37,7 +34,6 @@ export default function RootLayout({
         <ScrollPlayer />
         <AskWidgetRouter />
         <ThemeToggle />
-        <VersionSwitch />
         <div className="page">{children}</div>
       </body>
     </html>
