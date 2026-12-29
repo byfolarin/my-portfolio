@@ -1,37 +1,35 @@
 import Link from "next/link";
 import { projects } from "../projects/projects";
 
-// V2's work index, beside the film: one plain list of projects with the year.
-// Every row opens that project's case study.
+// V2's work index, beside the film: one list of projects, each with what kind
+// of work it is (product, dev or brand) and the year. Rows with a case study
+// open it.
 
-type Row = { label: string; slug?: string; year?: string; tag?: string };
+type Kind = "Product" | "Dev" | "Brand";
+type Row = { label: string; kind: Kind; slug?: string; year?: string; tag?: string };
 
 const ROWS: Row[] = [
-  { label: "Kredete credit & remittance app", slug: "kredete-mobile" },
-  { label: "Kredete watchOS app", slug: "kredete-watch" },
-  { label: "Type Studio", slug: "type-studio" },
-  { label: "Gravv payments dashboard", slug: "gravv" },
-  { label: "Gravv identity system", slug: "gravv" },
-  { label: "Gravv API & SDK documentation", slug: "gravv" },
-  { label: "Hinstantt spend management platform", slug: "hinstantt" },
-  { label: "Hinstantt corporate card & expense app", slug: "hinstantt", year: "2026", tag: "WIP" },
-  { label: "Blockstale Bitcoin ATM", slug: "blockstale" },
+  { label: "Kredete credit & remittance app", kind: "Product", slug: "kredete-mobile" },
+  { label: "Kredete watchOS app", kind: "Product", slug: "kredete-watch" },
+  { label: "Type Studio", kind: "Brand", slug: "type-studio" },
+  { label: "Gravv payments dashboard", kind: "Product", slug: "gravv" },
+  { label: "Gravv identity system", kind: "Brand", slug: "gravv" },
+  { label: "Gravv API & SDK documentation", kind: "Dev", slug: "gravv" },
+  { label: "Hinstantt spend management platform", kind: "Product", slug: "hinstantt" },
+  { label: "Hinstantt corporate card & expense app", kind: "Product", slug: "hinstantt", year: "2026", tag: "WIP" },
+  { label: "Blockstale Bitcoin ATM", kind: "Product", slug: "blockstale" },
+  // next: no case studies yet, so these rows don't link anywhere
+  { label: "Cross-border QR pay scanner", kind: "Dev", year: "2027" },
+  { label: "Voice banking in Yoruba, Hausa & Igbo", kind: "Dev", year: "2027" },
+  { label: "Tap to Pay for market traders", kind: "Dev", year: "2027" },
+  { label: "Stablecoin savings vault", kind: "Product", year: "2027" },
+  { label: "Family remittance wallet", kind: "Product", year: "2027" },
+  { label: "Split bills across currencies", kind: "Product", year: "2027" },
+  { label: "Live FX corridor map", kind: "Brand", year: "2027" },
+  { label: "Receipt scanner that files expenses", kind: "Dev", year: "2027" },
+  { label: "Transfer Live Activities for iOS", kind: "Dev", year: "2027" },
+  { label: "Cash agent app for USSD markets", kind: "Product", year: "2027" },
 ];
-
-// Ideas I'd build next. No case studies yet, so the rows don't link anywhere.
-const CONCEPTS: Row[] = [
-  { label: "Cross-border QR pay scanner" },
-  { label: "Voice banking in Yoruba, Hausa & Igbo" },
-  { label: "Tap to Pay for market traders" },
-  { label: "Stablecoin savings vault" },
-  { label: "Family remittance wallet" },
-  { label: "Split bills across currencies" },
-  { label: "Live FX corridor map" },
-  { label: "Receipt scanner that files expenses" },
-  { label: "Transfer Live Activities for iOS" },
-  { label: "Cash agent app for USSD markets" },
-].map((row) => ({ ...row, year: "2027" }));
-
 
 // The year a project last ran, from its period ("2018 — 2021", "2024 — Present").
 function yearOf(slug?: string) {
@@ -49,6 +47,7 @@ function List({ rows }: { rows: Row[] }) {
           <>
             <span>{row.label}</span>
             {row.tag && <em>{row.tag}</em>}
+            <small>{row.kind}</small>
             <time>{row.year ?? yearOf(row.slug)}</time>
           </>
         );
@@ -67,10 +66,6 @@ export default function WorkIndex() {
     <nav className="v2-index" aria-label="Selected work">
       <p className="v2-index-label">Selected work &amp; projects</p>
       <List rows={ROWS} />
-      <p className="v2-index-label">
-        Concepts <span>for 2027</span>
-      </p>
-      <List rows={CONCEPTS} />
     </nav>
   );
 }

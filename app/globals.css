@@ -6335,6 +6335,7 @@ html[data-version="2"] .v2 {
   background: #ff4a26;
   color: #1a0603;
 }
+.v2-list li > * small { width: 4.5em; font-size: 11px; color: rgba(20, 20, 20, 0.5); }
 .v2-list li > * time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
 .v2-list li a:hover { padding-left: 6px; }
 .v2-list li a:hover time { color: #141414; }
@@ -6370,5 +6371,4 @@ html[data-version="2"] .v2 {
   .v2-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 72px; }
 }
 
-.v2-list li div span { color: rgba(20, 20, 20, 0.7); }
 .v2-list + .v2-index-label { margin-top: 14px; }
