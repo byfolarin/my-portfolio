@@ -4,7 +4,9 @@ import { useSyncExternalStore } from "react";
 
 // Two versions of the home page live side by side. The switch in the
 // bottom-right corner picks one; it's remembered, and ?v=1 / ?v=2 opens a
-// version directly. Only the home page has a second version for now.
+// version directly. The home page and the project pages have a second
+// version; on the home page the choice sits on <html data-version>, on a
+// project page on <html data-case>, so each page's CSS picks its own.
 
 export type Version = 1 | 2;
 
@@ -35,7 +37,8 @@ export function setVersion(version: Version) {
       history.replaceState(history.state, "", url);
     }
   } catch {}
-  document.documentElement.dataset.version = String(version);
+  const key = versionKey(location.pathname);
+  if (key) document.documentElement.dataset[key] = String(version);
   listeners.forEach((listener) => listener());
 }
 
@@ -46,4 +49,11 @@ export function useVersion(): Version {
 // Runs before paint (inlined in the layout) so a reload never flashes the
 // other version.
 export const VERSION_SCRIPT =
-  '(function(){try{if(location.pathname!=="/")return;var p=new URLSearchParams(location.search).get("v");var v=p==="1"||p==="2"?p:localStorage.getItem("portfolio-version")==="2"?"2":"1";document.documentElement.dataset.version=v}catch(e){}})()';
+  '(function(){try{var a=location.pathname,k=a==="/"?"version":a.indexOf("/work/")===0?"case":"";if(!k)return;var p=new URLSearchParams(location.search).get("v");var v=p==="1"||p==="2"?p:localStorage.getItem("portfolio-version")==="2"?"2":"1";document.documentElement.dataset[k]=v}catch(e){}})()';
+
+// Which flag a page carries: the home page, a project page, or neither.
+export function versionKey(pathname: string): "version" | "case" | null {
+  if (pathname === "/") return "version";
+  if (pathname.startsWith("/work/")) return "case";
+  return null;
+}

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { setVersion, useVersion, type Version } from "./version";
+import { setVersion, useVersion, versionKey, type Version } from "./version";
 
 const VERSIONS: { id: Version; label: string }[] = [
   { id: 1, label: "V1" },
@@ -12,17 +12,18 @@ const VERSIONS: { id: Version; label: string }[] = [
 export default function VersionSwitch() {
   const pathname = usePathname();
   const version = useVersion();
-  const home = pathname === "/";
+  const key = versionKey(pathname);
 
-  // The version only applies to the home page; leaving it drops the flag so
-  // the nav and the rest come back on other pages.
+  // The version applies to the home page and the project pages; anywhere
+  // else the flags are dropped so the nav and the rest come back.
   useEffect(() => {
     const root = document.documentElement;
-    if (home) root.dataset.version = String(version);
-    else delete root.dataset.version;
-  }, [home, version]);
+    delete root.dataset.version;
+    delete root.dataset.case;
+    if (key) root.dataset[key] = String(version);
+  }, [key, version]);
 
-  if (!home) return null;
+  if (!key) return null;
 
   return (
     <div className="version-switch" role="radiogroup" aria-label="Portfolio version">

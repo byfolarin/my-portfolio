@@ -8,13 +8,13 @@ import WorkIndex from "./work-index";
 // V2 home: one screen, no scrolling. A thin header, the moving picture with
 // the work index beside it, then four columns — a title, three paragraphs.
 
-function useLagosTime() {
+function useDohaTime() {
   const [time, setTime] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
-      timeZone: "Africa/Lagos",
+      timeZone: "Asia/Qatar",
     });
     const tick = () => setTime(fmt.format(new Date()));
     tick();
@@ -26,7 +26,7 @@ function useLagosTime() {
 
 export default function HomeV2() {
   const version = useVersion();
-  const time = useLagosTime();
+  const time = useDohaTime();
 
   return (
     <div className="v2" aria-hidden={version !== 2}>
@@ -40,7 +40,7 @@ export default function HomeV2() {
           Kredete
         </p>
         <span className="v2-time">
-          Lagos <time>{time || "00:00"}</time>
+          Doha <time>{time || "00:00"}</time>
         </span>
       </header>
 
@@ -53,9 +53,9 @@ export default function HomeV2() {
 
       <section className="v2-cols">
         <h1>
-          Design for
+          Designing for
           <br />
-          moving money
+          global money movement
         </h1>
         <p>
           I lead design at Kredete, across Kredete Mobile, Gravv, Hinstantt and
@@ -70,7 +70,7 @@ export default function HomeV2() {
         <p>
           I start from real products and real data, then think around them,
           from the first sketch to the system underneath to the shipped detail.
-          Based in Lagos. Reach me at hello@folarin.design.
+          Based in Doha. Reach me at hello@folarin.design.
         </p>
       </section>
     </div>

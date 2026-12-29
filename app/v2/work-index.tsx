@@ -7,12 +7,12 @@ import { projects } from "../projects/projects";
 // V2's work index, beside the film: one list of projects with the year, and a
 // quiet filter in the header for the kind of work (product, dev, brand). Rows
 // with a case study open it. Everything made at Kredete (Kredete, Gravv,
-// Hinstantt) is marked Private.
+// Hinstantt) is marked Private and doesn't open.
 
 type Kind = "Product" | "Dev" | "Brand";
 type Row = { label: string; kind: Kind; slug?: string; year?: string; tag?: string };
 
-const ROWS: Row[] = [
+export const ROWS: Row[] = [
   { label: "Kredete credit & remittance app", kind: "Product", slug: "kredete-mobile", tag: "Private" },
   { label: "Kredete watchOS app", kind: "Product", slug: "kredete-watch", tag: "Private" },
   { label: "Type Studio", kind: "Brand", slug: "type-studio" },
@@ -37,6 +37,11 @@ const ROWS: Row[] = [
   { label: "Cash agent app for USSD markets", kind: "Product", year: "2027" },
 ];
 
+const opens = (row: Row) => Boolean(row.slug) && row.tag !== "Private";
+
+// The case studies V2 lets people open, in list order (for Previous / Next).
+export const OPEN_SLUGS = [...new Set(ROWS.filter(opens).map((r) => r.slug!))];
+
 // The year a project last ran, from its period ("2018 — 2021", "2024 — Present").
 function yearOf(slug?: string) {
   if (!slug) return "";
@@ -58,7 +63,7 @@ function List({ rows }: { rows: Row[] }) {
         );
         return (
           <li key={row.label}>
-            {row.slug ? <Link href={`/work/${row.slug}`}>{inner}</Link> : <div>{inner}</div>}
+            {opens(row) ? <Link href={`/work/${row.slug}`}>{inner}</Link> : <div>{inner}</div>}
           </li>
         );
       })}
