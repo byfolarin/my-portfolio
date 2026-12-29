@@ -35,9 +35,9 @@ export default function HomeV2() {
         <p>
           Folarin Folarin
           <br />
-          Design Director
+          Senior interaction designer and indie hacker,
           <br />
-          Kredete
+          building with design, code &amp; no-code.
         </p>
         <span className="v2-time">
           Doha <time>{time || "00:00"}</time>
