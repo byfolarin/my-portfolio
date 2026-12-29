@@ -8,8 +8,8 @@ import { useSyncExternalStore } from "react";
 // version; on the home page the choice sits on <html data-version>, on a
 // project page on <html data-case>, so each page's CSS picks its own.
 
-export type Version = 1 | 2 | 3 | 4 | 5;
-export const VERSIONS: Version[] = [1, 2, 3, 4, 5];
+export type Version = 1 | 2 | 3 | 4 | 5 | 6;
+export const VERSIONS: Version[] = [1, 2, 3, 4, 5, 6];
 
 const KEY = "portfolio-version";
 const listeners = new Set<() => void>();
@@ -17,9 +17,9 @@ const listeners = new Set<() => void>();
 function read(): Version {
   try {
     const param = new URLSearchParams(location.search).get("v");
-    if (param && /^[1-5]$/.test(param)) return Number(param) as Version;
+    if (param && /^[1-6]$/.test(param)) return Number(param) as Version;
     const saved = localStorage.getItem(KEY) ?? "";
-    return /^[1-5]$/.test(saved) ? (Number(saved) as Version) : 1;
+    return /^[1-6]$/.test(saved) ? (Number(saved) as Version) : 1;
   } catch {
     return 1;
   }
@@ -51,7 +51,7 @@ export function useVersion(): Version {
 // Runs before paint (inlined in the layout) so a reload never flashes the
 // other version.
 export const VERSION_SCRIPT =
-  '(function(){try{var a=location.pathname,k=a==="/"?"version":a.indexOf("/work/")===0?"case":"";if(!k)return;var p=new URLSearchParams(location.search).get("v");var s=localStorage.getItem("portfolio-version")||"",v=/^[1-5]$/.test(p||"")?p:/^[1-5]$/.test(s)?s:"1";document.documentElement.dataset[k]=v}catch(e){}})()';
+  '(function(){try{var a=location.pathname,k=a==="/"?"version":a.indexOf("/work/")===0?"case":"";if(!k)return;var p=new URLSearchParams(location.search).get("v");var s=localStorage.getItem("portfolio-version")||"",v=/^[1-6]$/.test(p||"")?p:/^[1-6]$/.test(s)?s:"1";document.documentElement.dataset[k]=v}catch(e){}})()';
 
 // Which flag a page carries: the home page, a project page, or neither.
 export function versionKey(pathname: string): "version" | "case" | null {

@@ -6641,3 +6641,27 @@ html[data-version="5"] .v2 .v2-index {
   -webkit-backdrop-filter: blur(22px) saturate(1.2);
   backdrop-filter: blur(22px) saturate(1.2);
 }
+
+/* V6: the film answers the list. The caption sits on a solid chip so it reads
+   whatever the picture is doing. */
+.v2-caption {
+  position: absolute;
+  left: max(18px, 1.4vw);
+  bottom: max(16px, 1.3vw);
+  display: flex;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(12, 9, 10, 0.88);
+  color: #f1ece4;
+  font: 500 11px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.v2-caption span + span { color: rgba(241, 236, 228, 0.6); }
+.v2-caption[data-on] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .v2-caption { transition: none; } }
