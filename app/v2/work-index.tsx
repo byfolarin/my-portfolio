@@ -9,12 +9,25 @@ type Row = { label: string; slug: string; year?: string; tag?: string };
 const ROWS: Row[] = [
   { label: "Kredete credit & remittance app", slug: "kredete-mobile" },
   { label: "Kredete watchOS app", slug: "kredete-watch" },
+  { label: "Prael voice AI app", slug: "kredete-mobile", year: "2026" },
+  { label: "KREDO customer CRM", slug: "kredete-mobile", year: "2026" },
+  { label: "Kredete operations back office", slug: "kredete-mobile", year: "2026" },
+  { label: "Kredete Studio, design ops platform", slug: "kredete-mobile", year: "2026" },
   { label: "Type Studio", slug: "type-studio" },
+  { label: "kredete.design website", slug: "kredete-mobile", year: "2026" },
   { label: "Gravv payments dashboard", slug: "gravv" },
+  { label: "Gravv business onboarding (KYB)", slug: "gravv" },
+  { label: "Gravv card issuing program", slug: "gravv" },
+  { label: "Gravv OTC trade desk", slug: "gravv" },
+  { label: "Orbit, Gravv's AI assistant", slug: "gravv" },
   { label: "Gravv identity system", slug: "gravv" },
   { label: "Gravv API & SDK documentation", slug: "gravv" },
   { label: "Hinstantt spend management platform", slug: "hinstantt" },
   { label: "Hinstantt corporate card & expense app", slug: "hinstantt", year: "2026", tag: "WIP" },
+  { label: "Hinstantt payroll", slug: "hinstantt" },
+  { label: "Hinstantt books & accounting", slug: "hinstantt" },
+  { label: "Hinstantt travel booking", slug: "hinstantt" },
+  { label: "Hint, Hinstantt's AI assistant", slug: "hinstantt" },
   { label: "Blockstale Bitcoin ATM", slug: "blockstale" },
 ];
 
@@ -28,7 +41,9 @@ function yearOf(slug: string) {
 export default function WorkIndex() {
   return (
     <nav className="v2-index" aria-label="Selected work">
-      <p className="v2-index-label">Selected work &amp; projects</p>
+      <p className="v2-index-label">
+        Selected work &amp; projects <span>({String(ROWS.length).padStart(2, "0")})</span>
+      </p>
       <ul className="v2-list">
         {ROWS.map((row) => (
           <li key={row.label}>
