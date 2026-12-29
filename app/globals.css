@@ -6300,6 +6300,7 @@ html[data-version="2"] .v2 {
   gap: 12px;
   padding: 2px max(22px, 1.6vw) 8px max(18px, 1.4vw);
 }
+.v2-index-label span { color: rgba(20, 20, 20, 0.45); font-weight: 500; }
 .v2-index-label {
   margin: 0 0 2px;
   font-size: 11px;
@@ -6309,18 +6310,18 @@ html[data-version="2"] .v2 {
   color: #141414;
 }
 .v2-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
-.v2-list li a {
+.v2-list li > * {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 30px;
+  height: 24px;
   border-bottom: 1px solid rgba(20, 20, 20, 0.14);
-  font-size: 12.5px;
+  font-size: 12px;
   color: #141414;
   transition: padding 0.25s ease, color 0.2s ease;
 }
-.v2-list li a span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.v2-list li a em {
+.v2-list li > * span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-list li > * em {
   font: 600 9.5px/1 ui-monospace, "SF Mono", Menlo, monospace;
   letter-spacing: 0.06em;
   font-style: normal;
@@ -6328,7 +6329,7 @@ html[data-version="2"] .v2 {
   background: #ff4a26;
   color: #1a0603;
 }
-.v2-list li a time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
+.v2-list li > * time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
 .v2-list li a:hover { padding-left: 6px; }
 .v2-list li a:hover time { color: #141414; }
 
@@ -6362,3 +6363,6 @@ html[data-version="2"] .v2 {
   .v2-index { overflow: visible; padding-top: 18px; }
   .v2-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 72px; }
 }
+
+.v2-list li div span { color: rgba(20, 20, 20, 0.7); }
+.v2-list + .v2-index-label { margin-top: 10px; }
