@@ -40,6 +40,15 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    name: "Blockstale",
+    line: "West Africa's first Bitcoin ATM.",
+    slug: "blockstale",
+    rows: [
+      { label: "Bitcoin ATM kiosk", slug: "blockstale" },
+      { label: "Language selection", slug: "blockstale" },
+    ],
+  },
+  {
     name: "Selah",
     line: "A calm church app for scripture and community.",
     slug: "selah",
@@ -47,15 +56,6 @@ const GROUPS: Group[] = [
       { label: "Church app", slug: "selah" },
       { label: "Admin dashboard", slug: "selah" },
       { label: "Website", slug: "selah" },
-    ],
-  },
-  {
-    name: "Blockstale",
-    line: "West Africa's first Bitcoin ATM.",
-    slug: "blockstale",
-    rows: [
-      { label: "Bitcoin ATM kiosk", slug: "blockstale" },
-      { label: "Language selection", slug: "blockstale" },
     ],
   },
 ];
