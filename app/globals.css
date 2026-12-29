@@ -6335,6 +6335,7 @@ html[data-version="2"] .v2 {
   background: #ff4a26;
   color: #1a0603;
 }
+.v2-list li > * em[data-tag="Private"] { background: #141414; color: #f4f3f0; }
 .v2-list li > * small { width: 4.5em; font-size: 11px; color: rgba(20, 20, 20, 0.5); }
 .v2-list li > * time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
 .v2-list li a:hover { padding-left: 6px; }

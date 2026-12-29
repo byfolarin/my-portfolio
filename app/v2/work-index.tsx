@@ -17,6 +17,8 @@ const ROWS: Row[] = [
   { label: "Gravv API & SDK documentation", kind: "Dev", slug: "gravv" },
   { label: "Hinstantt spend management platform", kind: "Product", slug: "hinstantt" },
   { label: "Hinstantt corporate card & expense app", kind: "Product", slug: "hinstantt", year: "2026", tag: "WIP" },
+  // private: no link until it can be shown
+  { label: "Revenue intelligence, analytics workspace", kind: "Product", year: "2026", tag: "Private" },
   { label: "Blockstale Bitcoin ATM", kind: "Product", slug: "blockstale" },
   // next: no case studies yet, so these rows don't link anywhere
   { label: "Cross-border QR pay scanner", kind: "Dev", year: "2027" },
@@ -46,7 +48,7 @@ function List({ rows }: { rows: Row[] }) {
         const inner = (
           <>
             <span>{row.label}</span>
-            {row.tag && <em>{row.tag}</em>}
+            {row.tag && <em data-tag={row.tag}>{row.tag}</em>}
             <small>{row.kind}</small>
             <time>{row.year ?? yearOf(row.slug)}</time>
           </>
