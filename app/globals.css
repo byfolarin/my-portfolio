@@ -6315,7 +6315,7 @@ html[data-version="2"] .v2 {
   flex-direction: column;
   flex-basis: 0;
   min-height: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
-.v2-list li { flex: 1 1 0; min-height: 22px; display: flex; }
+.v2-list li { flex: 1 1 0; min-height: 22px; max-height: 40px; display: flex; }
 .v2-list li > * {
   flex: 1 1 auto;
   display: flex;
@@ -6336,7 +6336,6 @@ html[data-version="2"] .v2 {
   color: #1a0603;
 }
 .v2-list li > * em[data-tag="Private"] { background: #141414; color: #f4f3f0; }
-.v2-list li > * small { width: 4.5em; font-size: 11px; color: rgba(20, 20, 20, 0.5); }
 .v2-list li > * time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
 .v2-list li a:hover { padding-left: 6px; }
 .v2-list li a:hover time { color: #141414; }
@@ -6373,3 +6372,9 @@ html[data-version="2"] .v2 {
 }
 
 .v2-list + .v2-index-label { margin-top: 14px; }
+
+.v2-index-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.v2-kinds { display: flex; gap: 12px; font-size: 11px; }
+.v2-kinds button { color: rgba(20, 20, 20, 0.42); transition: color 0.2s ease; }
+.v2-kinds button:hover { color: #141414; }
+.v2-kinds button[aria-checked="true"] { color: #141414; text-decoration: underline; text-underline-offset: 3px; }

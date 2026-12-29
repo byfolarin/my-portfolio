@@ -1,22 +1,26 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { projects } from "../projects/projects";
 
-// V2's work index, beside the film: one list of projects, each with what kind
-// of work it is (product, dev or brand) and the year. Rows with a case study
-// open it.
+// V2's work index, beside the film: one list of projects with the year, and a
+// quiet filter in the header for the kind of work (product, dev, brand). Rows
+// with a case study open it. Everything made at Kredete (Kredete, Gravv,
+// Hinstantt) is marked Private.
 
 type Kind = "Product" | "Dev" | "Brand";
 type Row = { label: string; kind: Kind; slug?: string; year?: string; tag?: string };
 
 const ROWS: Row[] = [
-  { label: "Kredete credit & remittance app", kind: "Product", slug: "kredete-mobile" },
-  { label: "Kredete watchOS app", kind: "Product", slug: "kredete-watch" },
+  { label: "Kredete credit & remittance app", kind: "Product", slug: "kredete-mobile", tag: "Private" },
+  { label: "Kredete watchOS app", kind: "Product", slug: "kredete-watch", tag: "Private" },
   { label: "Type Studio", kind: "Brand", slug: "type-studio" },
-  { label: "Gravv payments dashboard", kind: "Product", slug: "gravv" },
-  { label: "Gravv identity system", kind: "Brand", slug: "gravv" },
-  { label: "Gravv API & SDK documentation", kind: "Dev", slug: "gravv" },
-  { label: "Hinstantt spend management platform", kind: "Product", slug: "hinstantt" },
-  { label: "Hinstantt corporate card & expense app", kind: "Product", slug: "hinstantt", year: "2026", tag: "WIP" },
+  { label: "Gravv payments dashboard", kind: "Product", slug: "gravv", tag: "Private" },
+  { label: "Gravv identity system", kind: "Brand", slug: "gravv", tag: "Private" },
+  { label: "Gravv API & SDK documentation", kind: "Dev", slug: "gravv", tag: "Private" },
+  { label: "Hinstantt spend management platform", kind: "Product", slug: "hinstantt", tag: "Private" },
+  { label: "Hinstantt corporate card & expense app", kind: "Product", slug: "hinstantt", year: "2026", tag: "Private" },
   // private: no link until it can be shown
   { label: "Revenue intelligence, analytics workspace", kind: "Product", year: "2026", tag: "Private" },
   { label: "Blockstale Bitcoin ATM", kind: "Product", slug: "blockstale" },
@@ -49,7 +53,6 @@ function List({ rows }: { rows: Row[] }) {
           <>
             <span>{row.label}</span>
             {row.tag && <em data-tag={row.tag}>{row.tag}</em>}
-            <small>{row.kind}</small>
             <time>{row.year ?? yearOf(row.slug)}</time>
           </>
         );
@@ -63,11 +66,31 @@ function List({ rows }: { rows: Row[] }) {
   );
 }
 
+const KINDS: (Kind | "All")[] = ["All", "Product", "Dev", "Brand"];
+
 export default function WorkIndex() {
+  const [kind, setKind] = useState<Kind | "All">("All");
+  const rows = kind === "All" ? ROWS : ROWS.filter((r) => r.kind === kind);
+
   return (
     <nav className="v2-index" aria-label="Selected work">
-      <p className="v2-index-label">Selected work &amp; projects</p>
-      <List rows={ROWS} />
+      <div className="v2-index-head">
+        <p className="v2-index-label">Selected work &amp; projects</p>
+        <div className="v2-kinds" role="radiogroup" aria-label="Kind of work">
+          {KINDS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={kind === k}
+              onClick={() => setKind(k)}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      </div>
+      <List rows={rows} />
     </nav>
   );
 }
