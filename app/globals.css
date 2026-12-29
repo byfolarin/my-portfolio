@@ -6300,7 +6300,6 @@ html[data-version="2"] .v2 {
   gap: 12px;
   padding: 2px max(22px, 1.6vw) 8px max(18px, 1.4vw);
 }
-.v2-index-label span { color: rgba(20, 20, 20, 0.45); font-weight: 500; }
 .v2-index-label {
   margin: 0 0 2px;
   font-size: 11px;
@@ -6314,9 +6313,9 @@ html[data-version="2"] .v2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 24px;
+  height: 30px;
   border-bottom: 1px solid rgba(20, 20, 20, 0.14);
-  font-size: 12px;
+  font-size: 12.5px;
   color: #141414;
   transition: padding 0.25s ease, color 0.2s ease;
 }
