@@ -49,7 +49,9 @@ export default function HomeV2() {
 
       <section className="v2-cols">
         <h1>
-          Director of Design and Design Engineer
+          Director of Design, Kredete
+          <br />
+          Design Engineer
         </h1>
         <p>
           I lead design at Kredete, across Kredete Mobile, Gravv, Hinstantt and
