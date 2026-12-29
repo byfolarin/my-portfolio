@@ -6308,32 +6308,8 @@ html[data-version="2"] .v2 {
   letter-spacing: 0.02em;
   color: #141414;
 }
-.v2-group {
-  display: grid;
-  grid-template-columns: 40% minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
-.v2-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding-top: 8px;
-  border-top: 1px solid #141414;
-  color: #141414;
-}
-.v2-card-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
-  line-height: 1.3;
-  color: rgba(20, 20, 20, 0.55);
-}
-.v2-card-text strong { font-weight: 500; font-size: 13px; color: #141414; }
-
-.v2-group ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
-.v2-group li a {
+.v2-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
+.v2-list li a {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -6343,8 +6319,8 @@ html[data-version="2"] .v2 {
   color: #141414;
   transition: padding 0.25s ease, color 0.2s ease;
 }
-.v2-group li a span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.v2-group li a em {
+.v2-list li a span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-list li a em {
   font: 600 9.5px/1 ui-monospace, "SF Mono", Menlo, monospace;
   letter-spacing: 0.06em;
   font-style: normal;
@@ -6352,9 +6328,9 @@ html[data-version="2"] .v2 {
   background: #ff4a26;
   color: #1a0603;
 }
-.v2-group li a time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
-.v2-group li a:hover { padding-left: 6px; }
-.v2-group li a:hover time { color: #141414; }
+.v2-list li a time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
+.v2-list li a:hover { padding-left: 6px; }
+.v2-list li a:hover time { color: #141414; }
 
 .v2-cols {
   display: grid;
