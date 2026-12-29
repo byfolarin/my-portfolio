@@ -6340,27 +6340,29 @@ html[data-version="2"] .v2 {
 .v2-list li a:hover { padding-left: 6px; }
 .v2-list li a:hover time { color: #141414; }
 
+/* the four columns sit on the grid above: three across the film, the last
+   one under the work list, each starting where the text above starts */
 .v2-cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: max(22px, 2.2vw);
-  padding: max(22px, 2vw) max(22px, 1.6vw) max(26px, 2.6vw);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) clamp(440px, 34vw, 600px);
+  padding: max(20px, 1.8vw) 0 max(24px, 2.2vw);
 }
+.v2-cols > * { padding: 0 max(22px, 1.6vw); }
+.v2-cols > :last-child { padding-left: max(18px, 1.4vw); }
 .v2-cols h1 {
   margin: 0;
-  font-size: clamp(24px, 2.15vw, 40px);
-  white-space: nowrap;
-  line-height: 1.02;
+  font-size: clamp(22px, 1.7vw, 34px);
+  line-height: 1.05;
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: #141414;
 }
 .v2-cols p {
   margin: 0;
-  font-size: clamp(12px, 0.82vw, 14.5px);
-  line-height: 1.38;
+  max-width: 40ch;
+  font-size: clamp(12px, 0.86vw, 15px);
+  line-height: 1.42;
   color: #1c1c1c;
-  max-width: 34ch;
 }
 
 @media (max-width: 760px) {
@@ -6370,7 +6372,8 @@ html[data-version="2"] .v2 {
   .v2-hero { height: 56vh; }
   .v2-index { overflow: visible; padding-top: 18px; }
   .v2-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 72px; }
-  .v2-cols h1 { white-space: normal; font-size: 30px; }
+  .v2-cols > *, .v2-cols > :last-child { padding: 0 20px; }
+  .v2-cols h1 { font-size: 30px; }
 }
 
 .v2-list + .v2-index-label { margin-top: 14px; }
