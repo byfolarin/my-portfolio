@@ -34,10 +34,6 @@ export default function HomeV2() {
         <span>01</span>
         <p>
           Folarin Folarin
-          <br />
-          Senior interaction designer and indie hacker,
-          <br />
-          building with design, code &amp; no-code.
         </p>
         <span className="v2-time">
           Doha <time>{time || "00:00"}</time>
@@ -53,7 +49,8 @@ export default function HomeV2() {
 
       <section className="v2-cols">
         <h1>
-          Director of Design and Design Engineer, building with design and code
+          Director of Design, Design Engineer and indie hacker, building with
+          design, code &amp; no-code
         </h1>
         <p>
           I lead design at Kredete, across Kredete Mobile, Gravv, Hinstantt and
