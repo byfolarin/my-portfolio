@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { projects } from "./projects/projects";
-import ProjectBrowser from "./projects/project-browser";
+import HomeV2 from "./v2/home-v2";
 
 export const metadata: Metadata = {
   title: "Folarin Folarin — Product Designer",
@@ -9,8 +8,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="home">
-      <ProjectBrowser projects={projects} />
-    </main>
+    <HomeV2 />
   );
 }

@@ -6209,3 +6209,386 @@ body:has(.cs) .sp-track {
   background: rgba(6, 6, 6, 0.85);
   color: #f1f1ef;
 }
+
+/* ── Version switch + V2 home (one screen, after the Pinterest spread) ── */
+
+html:has(.v2) .site-nav,
+html:has(.v2) .intro,
+html:has(.v2) .sp-track,
+html:has(.v2) .ask-trigger,
+html:has(.v2) .theme-toggle { display: none !important; }
+
+html:has(.v2),
+html:has(.v2) body { overflow: hidden; background: #e4e2de; }
+
+html:has(.v2) .v2 {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #e4e2de;
+  color: #141414;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  padding: 14px max(22px, 1.6vw) 16px;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.v2-head p { margin: 0; text-align: center; }
+.v2-head .v2-time { justify-self: end; font-variant-numeric: tabular-nums; }
+.v2-head .v2-time time { margin-left: 0.4em; }
+
+.v2-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(440px, 34vw, 600px);
+}
+
+.v2-hero {
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  background: #120a0c;
+  overflow: hidden;
+}
+.v2-film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* work index beside the film: a card per company, its projects listed next to it */
+.v2-index {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 max(22px, 1.6vw) 0 max(18px, 1.4vw);
+}
+.v2-index-label span { color: rgba(20, 20, 20, 0.45); font-weight: 500; }
+.v2-index-label {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #141414;
+}
+/* the lists share the height of the film, every row the same height */
+.v2-list {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 0;
+  min-height: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(20, 20, 20, 0.14); }
+.v2-list li { flex: 1 1 0; min-height: 22px; max-height: 40px; display: flex; }
+.v2-list li > * {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  font-size: 12px;
+  color: #141414;
+  transition: padding 0.25s ease, color 0.2s ease;
+}
+.v2-list li > * span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-list li > * em {
+  font: 600 9.5px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+  font-style: normal;
+  padding: 3px 5px;
+  background: #ff4a26;
+  color: #1a0603;
+}
+.v2-list li > * em[data-tag="Private"] { background: #141414; color: #f4f3f0; }
+.v2-list li > * time { color: rgba(20, 20, 20, 0.5); font-variant-numeric: tabular-nums; }
+.v2-list li a:hover { padding-left: 6px; }
+.v2-list li a:hover time { color: #141414; }
+
+/* the four columns sit on the grid above: three across the film, the last
+   one under the work list, each starting where the text above starts */
+.v2-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) clamp(440px, 34vw, 600px);
+  padding: max(20px, 1.8vw) 0 max(24px, 2.2vw);
+}
+.v2-cols > * { padding: 0 max(22px, 1.6vw); }
+.v2-cols > :last-child { padding-left: max(18px, 1.4vw); }
+.v2-cols h1 {
+  margin: 0;
+  font-size: clamp(22px, 1.7vw, 34px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #141414;
+}
+.v2-cols p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(12px, 0.86vw, 15px);
+  line-height: 1.42;
+  color: #1c1c1c;
+}
+
+
+.v2-list + .v2-index-label { margin-top: 14px; }
+
+.v2-index-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.v2-kinds { display: flex; gap: 12px; font-size: 11px; }
+.v2-kinds button { color: rgba(20, 20, 20, 0.42); transition: color 0.2s ease; }
+.v2-kinds button:hover { color: #141414; }
+.v2-kinds button[aria-checked="true"] { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
+
+/* V2 owns the whole screen: no page column, no old mobile menu */
+.page:has(.v2),
+.page:has(.cs2) { max-width: none; margin: 0; padding: 0; }
+html:has(.v2) .mnav-btn,
+html:has(.v2) .mnav-overlay,
+html:has(.cs2) .mnav-btn,
+html:has(.cs2) .mnav-overlay { display: none !important; }
+
+/* ── V2 project page (one narrow column, after the Framer case study) ── */
+
+html:has(.cs2) .site-nav,
+html:has(.cs2) .intro,
+html:has(.cs2) .sp-track,
+html:has(.cs2) .ask-trigger,
+html:has(.cs2) .theme-toggle { display: none !important; }
+html:has(.cs2),
+html:has(.cs2) body { background: #e4e2de; }
+
+html:has(.cs2) .cs2 {
+  --ink: #141414;
+  --grey: rgba(20, 20, 20, 0.52);
+  --rule: rgba(20, 20, 20, 0.14);
+  --card: rgba(20, 20, 20, 0.05);
+  display: block;
+  position: relative;
+  z-index: 100;
+  min-height: 100dvh;
+  background: #e4e2de;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cs2-top,
+.cs2-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 22px max(20px, 2vw);
+  font-size: 14px;
+}
+.cs2-top { position: sticky; top: 0; z-index: 2; background: #e4e2de; }
+.cs2-top a { color: var(--ink); }
+.cs2-top a:hover { color: var(--grey); }
+.cs2-top span,
+.cs2-foot span:last-child { color: var(--grey); font-variant-numeric: tabular-nums; }
+.cs2-top time,
+.cs2-foot time { margin-left: 0.6em; color: var(--ink); }
+.cs2-foot { padding-top: 48px; padding-bottom: 28px; font-size: 12.5px; color: var(--grey); }
+
+.cs2-col {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 20px 0;
+}
+.cs2-col hr { border: 0; border-top: 1px solid var(--rule); margin: 22px 0; }
+
+.cs2-eyebrow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.cs2-eyebrow p {
+  margin: 0;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--grey);
+}
+.cs2-eyebrow p span { margin-left: 0.6em; }
+.cs2-eyebrow a {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cs2-col h1 {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cs2-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 6px;
+  background: var(--card);
+}
+.cs2-note p { margin: 0; font-size: 13.5px; }
+.cs2-note span { display: block; margin-top: 3px; font-size: 13px; color: var(--grey); }
+.cs2-note img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.cs2-hero {
+  margin: 0 0 18px;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tint, #333);
+  display: grid;
+  place-items: center;
+  padding: 6%;
+}
+.cs2-hero img,
+.cs2-hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 5px;
+  display: block;
+}
+.cs2-hero .pb-media-mark {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.cs2-block { margin-top: 18px; }
+.cs2-block h2 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--grey);
+}
+.cs2-block p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.cs2-block p + p { margin-top: 10px; }
+.cs2-block .cs2-lead { font-weight: 500; }
+.cs2-part + .cs2-part .cs2-block { margin-top: 30px; }
+
+.cs2-shot {
+  position: relative;
+  margin: 22px 0 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+.cs2-shot img { display: block; width: 100%; height: auto; }
+.cs2-shot figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(228, 226, 222, 0.92);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.cs2-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cs2-pager > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+.cs2-pager > a:hover { background: rgba(20, 20, 20, 0.09); }
+.cs2-pager > * > span:not([aria-hidden]) { display: flex; flex-direction: column; gap: 3px; }
+.cs2-pager > [data-dir="prev"] > span:not([aria-hidden]) { text-align: right; align-items: flex-end; }
+.cs2-pager small { font-size: 12px; color: var(--grey); }
+.cs2-pager [aria-hidden] { color: var(--grey); }
+.cs2-pager [data-off] { opacity: 0.4; }
+
+@media (max-width: 560px) {
+  .cs2-pager { grid-template-columns: 1fr; }
+}
+
+/* the work list shares the film's box: its top and bottom lines run from the
+   film's edge to the page edge, level with the film's top and bottom */
+.v2-index {
+  border-top: 1px solid rgba(20, 20, 20, 0.14);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  padding-top: 12px;
+}
+.v2-list li:last-child > * { border-bottom: 0; }
+
+/* ── V2 on smaller screens (last, so it wins over the rules above) ── */
+
+/* tablets: the page scrolls, the headline gets its own row */
+@media (max-width: 1200px) {
+  html:has(.v2), html:has(.v2) body { overflow: auto; }
+  html:has(.v2) .v2 { position: static; min-height: 100dvh; }
+  .v2-main { flex: none; height: 74dvh; }
+  .v2-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; padding-top: 28px; }
+  .v2-cols h1 { grid-column: 1 / -1; }
+  .v2-cols > :last-child { padding-left: max(22px, 1.6vw); }
+  .v2-cols p { max-width: none; }
+}
+
+/* phones: who you are first (title and one line), then the film, the work,
+   and the rest of the text. The film/list and text wrappers step aside
+   (display: contents) so their parts can be put in that order. */
+@media (max-width: 760px) {
+  .v2-head { grid-template-columns: 1fr auto; padding: 14px 16px; }
+  .v2-head > span:first-child { display: none; }
+  .v2-head p { text-align: left; }
+  .v2-main,
+  .v2-cols { display: contents; }
+  .v2-cols h1 { order: 1; font-size: 34px; line-height: 1.04; padding: 34px 16px 0; }
+  .v2-cols p { order: 5; font-size: 15px; line-height: 1.5; padding: 16px 16px 0; }
+  .v2-cols p:nth-of-type(1) { order: 2; padding-top: 14px; }
+  .v2-cols p:last-of-type { padding-left: 16px; padding-bottom: 56px; }
+  .v2-hero { order: 3; height: auto; aspect-ratio: 3 / 2; margin-top: 28px; }
+  .v2-index { order: 4; overflow: visible; border-top: 0; padding: 22px 16px 20px; }
+  .v2-index-head { flex-wrap: wrap; row-gap: 10px; }
+  .v2-kinds { gap: 16px; font-size: 12px; }
+  .v2-list { flex: none; }
+  .v2-list li { flex: none; min-height: 0; max-height: none; }
+  .v2-list li > * { min-height: 46px; padding-block: 10px; font-size: 14px; }
+  .v2-list li > * span { white-space: normal; }
+  .cs2-top, .cs2-foot { padding-left: 16px; padding-right: 16px; }
+  .cs2-col { padding-left: 16px; padding-right: 16px; }
+  .cs2-col h1 { font-size: 21px; }
+  .cs2-hero { padding: 5%; }
+}
