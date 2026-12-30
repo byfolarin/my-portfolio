@@ -6566,24 +6566,27 @@ html:has(.cs2) .cs2 {
   .v2-cols p { max-width: none; }
 }
 
-/* phones: one column, film first, then the list, then the text */
+/* phones: who you are first (title and one line), then the film, the work,
+   and the rest of the text. The film/list and text wrappers step aside
+   (display: contents) so their parts can be put in that order. */
 @media (max-width: 760px) {
   .v2-head { grid-template-columns: 1fr auto; padding: 14px 16px; }
   .v2-head > span:first-child { display: none; }
   .v2-head p { text-align: left; }
-  .v2-main { display: block; height: auto; }
-  .v2-hero { height: auto; aspect-ratio: 4 / 3; }
-  .v2-index { overflow: visible; border-top: 0; padding: 20px 16px 0; }
+  .v2-main,
+  .v2-cols { display: contents; }
+  .v2-cols h1 { order: 1; font-size: 34px; line-height: 1.04; padding: 34px 16px 0; }
+  .v2-cols p { order: 5; font-size: 15px; line-height: 1.5; padding: 16px 16px 0; }
+  .v2-cols p:nth-of-type(1) { order: 2; padding-top: 14px; }
+  .v2-cols p:last-of-type { padding-left: 16px; padding-bottom: 56px; }
+  .v2-hero { order: 3; height: auto; aspect-ratio: 3 / 2; margin-top: 28px; }
+  .v2-index { order: 4; overflow: visible; border-top: 0; padding: 22px 16px 20px; }
   .v2-index-head { flex-wrap: wrap; row-gap: 10px; }
   .v2-kinds { gap: 16px; font-size: 12px; }
   .v2-list { flex: none; }
   .v2-list li { flex: none; min-height: 0; max-height: none; }
   .v2-list li > * { min-height: 46px; padding-block: 10px; font-size: 14px; }
   .v2-list li > * span { white-space: normal; }
-  .v2-cols { grid-template-columns: 1fr; gap: 16px; padding: 36px 0 56px; }
-  .v2-cols > *, .v2-cols > :last-child { padding: 0 16px; }
-  .v2-cols h1 { font-size: 30px; margin-bottom: 4px; }
-  .v2-cols p { font-size: 15px; line-height: 1.5; }
   .cs2-top, .cs2-foot { padding-left: 16px; padding-right: 16px; }
   .cs2-col { padding-left: 16px; padding-right: 16px; }
   .cs2-col h1 { font-size: 21px; }
